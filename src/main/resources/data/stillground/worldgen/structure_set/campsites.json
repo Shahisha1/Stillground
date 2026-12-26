@@ -1,0 +1,26 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 731904215
+  },
+  "structures": [
+    {
+      "structure": "stillground:campsite_forest",
+      "weight": 1
+    },
+    {
+      "structure": "stillground:campsite_taiga",
+      "weight": 1
+    },
+    {
+      "structure": "stillground:campsite_plains",
+      "weight": 1
+    },
+    {
+      "structure": "stillground:campsite_snowy",
+      "weight": 1
+    }
+  ]
+}

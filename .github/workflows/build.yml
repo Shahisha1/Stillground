@@ -17,6 +17,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build mod
         run: ./gradlew build --no-daemon
+      - name: Test on a real server
+        run: ./tools/smoke-test.sh
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
