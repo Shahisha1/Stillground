@@ -96,7 +96,7 @@ jobs:
               displayName: $name,
               changelog: $changelog,
               releaseType: "release",
-              gameVersionNames: ["26.3"]
+              gameVersionNames: ["26.3", "Client", "Server"]
             }' > metadata.json
 
           curl --fail-with-body --silent --show-error \
