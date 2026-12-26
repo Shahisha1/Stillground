@@ -15,8 +15,7 @@ jobs:
           ./gradlew compileJava --no-daemon -q
           jar=$(find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' | while read j; do unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/level/block/AbstractBedBlock.class' && echo "$j" && break; done)
           echo "JAR $jar"
-          for c in AbstractBedBlock BedBlock; do javap -p -cp "$jar" net.minecraft.world.level.block.$c; done
           unzip -l "$jar" | grep -o 'net/minecraft/world/level/block/[A-Za-z]*Bed[A-Za-z]*.class'
-          javap -p -c -cp "$jar" net.minecraft.world.level.block.BedBlock | grep -A45 ' useWithoutItem(\| setPlacedBy(\| playerWillDestroy(\| getStateForPlacement(' | head -200
-          javap -p -c -cp "$jar" net.minecraft.world.level.block.AbstractBedBlock | grep -A45 ' useWithoutItem(\| updateShape(\| playerWillDestroy(' | head -200
-          javap -p -c -cp "$jar" net.minecraft.server.level.ServerPlayer | grep -A130 'startSleepInBed(.*);$' | head -200
+          javap -p -c -cp "$jar" net.minecraft.world.level.block.AbstractBedBlock | grep -A60 'OptionalDouble getSleepHeight(\|public net.minecraft.world.level.block.AbstractBedBlock(' | head -90
+          javap -p -c -cp "$jar" net.minecraft.world.level.block.StrawBedBlock | grep -A14 'getShape(\|getSleepHeight(\|Block.column\|static {}'
+          javap -p -c -cp "$jar" net.minecraft.world.entity.LivingEntity | grep -A40 'void setPosToBed(' | head -50
