@@ -11,6 +11,28 @@
         },
         "projection": "rigid"
       }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillground:campsite_taiga_variant_2",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillground:campsite_taiga_variant_3",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      }
     }
   ]
 }
