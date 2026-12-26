@@ -77,31 +77,16 @@ jobs:
 
       - name: Upload release to CurseForge
         if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          CF_TOKEN: ${{ secrets.CURSEFORGE_API_TOKEN }}
-          CF_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
-          JAR_PATH: ${{ steps.jar.outputs.path }}
-          TAG_NAME: ${{ github.ref_name }}
-        shell: bash
-        run: |
-          if [ -z "$CF_TOKEN" ] || [ -z "$CF_PROJECT_ID" ]; then
-            echo "Missing CURSEFORGE_API_TOKEN secret or CURSEFORGE_PROJECT_ID variable."
-            exit 1
-          fi
-
-          jq -n \
-            --arg name "Stillground $TAG_NAME" \
-            --arg changelog "Release $TAG_NAME of Stillground." \
-            '{
-              displayName: $name,
-              changelog: $changelog,
-              releaseType: "release",
-              gameVersionNames: ["26.3", "Client", "Server"]
-            }' > metadata.json
-
-          curl --fail-with-body --silent --show-error \
-            -X POST \
-            -H "X-Api-Token: $CF_TOKEN" \
-            -F "metadata=$(cat metadata.json)" \
-            -F "file=@$JAR_PATH" \
-            "https://minecraft.curseforge.com/api/projects/$CF_PROJECT_ID/upload-file"
+        uses: itsmeow/curseforge-upload@v3.1.2
+        with:
+          token: ${{ secrets.CURSEFORGE_API_TOKEN }}
+          project_id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          game_endpoint: minecraft
+          file_path: ${{ steps.jar.outputs.path }}
+          display_name: Stillground ${{ github.ref_name }} - Minecraft 26.3 Fabric
+          changelog: Release ${{ github.ref_name }} of Stillground.
+          changelog_type: markdown
+          release_type: release
+          # Numeric IDs: Minecraft 26.3, Fabric, Java 25, Client, Server.
+          # Override with the CURSEFORGE_GAME_VERSIONS Actions variable if needed.
+          game_versions: ${{ vars.CURSEFORGE_GAME_VERSIONS || '17045,7499,14454,9638,9639' }}
