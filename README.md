@@ -6,7 +6,7 @@ Stillground keeps the vanilla survival loop intact: campsites are sparse, campfi
 
 ## Project status
 
-The repository has been initialized and its build configuration now targets Minecraft 26.3 and Java 25. The gameplay implementation is still in progress and has not yet been verified with a successful build or an in-game test.
+The repository has been initialized and its build configuration now targets Minecraft 26.3 and Java 25. The bedroll block is in place. Campsite generation is not built yet, and the mod has not been tested in game.
 
 ## Development baseline
 

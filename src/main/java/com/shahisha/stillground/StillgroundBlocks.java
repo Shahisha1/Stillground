@@ -1,26 +1,41 @@
 package com.shahisha.stillground;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.MapColor;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 public final class StillgroundBlocks {
-    public static final Block BEDROLL = register("bedroll",
-            new Block(AbstractBlock.Settings.create().mapColor(MapColor.BROWN).strength(0.2f).nonOpaque()));
+    private static final Identifier BEDROLL_ID = Identifier.fromNamespaceAndPath(Stillground.MOD_ID, "bedroll");
 
-    private static Block register(String name, Block block) {
-        Identifier id = Identifier.of(Stillground.MOD_ID, name);
-        Registry.register(Registries.BLOCK, id, block);
-        Registry.register(Registries.ITEM, id, new BlockItem(block, new Item.Settings()));
-        return block;
-    }
+    public static final Block BEDROLL = Registry.register(
+            BuiltInRegistries.BLOCK,
+            BEDROLL_ID,
+            new BedrollBlock(BlockBehaviour.Properties.of()
+                    .setId(ResourceKey.create(Registries.BLOCK, BEDROLL_ID))
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(0.2f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()));
+
+    public static final Item BEDROLL_ITEM = Registry.register(
+            BuiltInRegistries.ITEM,
+            BEDROLL_ID,
+            new BlockItem(BEDROLL, new Item.Properties()
+                    .setId(ResourceKey.create(Registries.ITEM, BEDROLL_ID))
+                    .useBlockDescriptionPrefix()));
 
     public static void register() {
-        Stillground.LOGGER.info("Registering Stillground blocks.");
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(tab -> tab.accept(BEDROLL_ITEM));
     }
 }
