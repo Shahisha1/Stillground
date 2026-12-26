@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -37,14 +37,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stillground-${{ github.ref_name }}
-          path: |
-            build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: error
 
       - name: Select distributable JAR
         if: startsWith(github.ref, 'refs/tags/v')
         id: jar
         shell: bash
+        env:
+          TAG_NAME: ${{ github.ref_name }}
         run: |
           mapfile -t jars < <(
             find build/libs -maxdepth 1 -type f -name '*.jar' \
@@ -59,7 +60,20 @@ jobs:
             exit 1
           fi
 
-          echo "path=${jars[0]}" >> "$GITHUB_OUTPUT"
+          asset="Stillground ${TAG_NAME}.jar"
+          cp "${jars[0]}" "$asset"
+          echo "path=$asset" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Stillground ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          files: ${{ steps.jar.outputs.path }}
+          generate_release_notes: false
+          draft: false
+          prerelease: false
 
       - name: Upload release to CurseForge
         if: startsWith(github.ref, 'refs/tags/v')
@@ -77,11 +91,8 @@ jobs:
 
           jq -n \
             --arg name "Stillground $TAG_NAME" \
-            --arg changelog "Automated release of Stillground $TAG_NAME." \
             '{
               displayName: $name,
-              changelog: $changelog,
-              changelogType: "markdown",
               releaseType: "release",
               gameVersionNames: ["26.3"]
             }' > metadata.json
